@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChargeEase — EV Charging Finder &amp; Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Navbar ===== -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#home" class="logo">⚡ChargeEase</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#stations">Stations</a></li>
+        <li><a href="#bookings">My Bookings</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== Hero ===== -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1>Find Your Charge.<br>Keep Moving.</h1>
+      <p>Discover nearby EV charging stations, check availability and book your charging slot.</p>
+      <div class="hero-search">
+        <input type="text" id="heroSearch" placeholder="🔍 Enter city or location">
+        <button id="heroSearchBtn">Find Charging Stations</button>
+      </div>
+    </div>
+    <div class="hero-illustration" aria-hidden="true">⚡</div>
+  </section>
+
+  <!-- ===== Filters ===== -->
+  <section class="filters">
+    <h2>Find the right charger for your EV</h2>
+    <div class="filter-bar">
+      <select id="locationFilter">
+        <option value="">Location</option>
+      </select>
+      <select id="connectorFilter">
+        <option value="">Connector</option>
+        <option value="CCS-2">CCS-2</option>
+        <option value="Type 2">Type 2</option>
+        <option value="CHAdeMO">CHAdeMO</option>
+      </select>
+      <select id="speedFilter">
+        <option value="">Speed</option>
+        <option value="Fast DC">Fast</option>
+        <option value="Slow">Normal</option>
+      </select>
+      <button id="applyFiltersBtn">Search</button>
+    </div>
+  </section>
+
+  <!-- ===== Station List ===== -->
+  <section id="stations" class="stations-section">
+    <h2>Charging Stations Near You</h2>
+    <div id="stationList" class="station-list"></div>
+  </section>
+
+  <!-- ===== Station Detail ===== -->
+  <section id="stationDetail" class="station-detail hidden">
+    <button id="backToStations" class="back-btn">← Back to Stations</button>
+    <div id="stationDetailContent" class="detail-card"></div>
+  </section>
+
+  <!-- ===== Booking Form ===== -->
+  <section id="bookingSection" class="booking-section hidden">
+    <h2>Book Your Charging Slot</h2>
+    <div id="selectedStationInfo" class="selected-station-info"></div>
+
+    <form id="bookingForm">
+      <label for="userName">Name</label>
+      <input type="text" id="userName" required>
+
+      <label for="phone">Phone</label>
+      <input type="tel" id="phone" required pattern="[0-9]{10}" title="Enter a 10-digit phone number">
+
+      <label for="vehicleModel">Vehicle Model</label>
+      <input type="text" id="vehicleModel">
+
+      <label for="date">Date</label>
+      <input type="date" id="date" required>
+
+      <label for="time">Time</label>
+      <input type="time" id="time" required>
+
+      <input type="hidden" id="stationId">
+
+      <div class="form-actions">
+        <button type="submit">Confirm Booking</button>
+        <button type="button" id="cancelBookingForm">Cancel</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ===== Booking Confirmation ===== -->
+  <section id="bookingConfirmation" class="booking-confirmation hidden">
+    <div class="confirmation-card">
+      <div class="confirmation-check">✓</div>
+      <h2>Booking Confirmed!</h2>
+      <p id="confirmationDetails"></p>
+      <button id="viewBookingsBtn">View My Bookings</button>
+    </div>
+  </section>
+
+  <!-- ===== My Bookings ===== -->
+  <section id="bookings" class="bookings-section">
+    <h2>My Bookings</h2>
+    <div id="bookingsList" class="bookings-list"></div>
+  </section>
+
+  <!-- ===== About ===== -->
+  <section id="about" class="about-section">
+    <h2>About EV ChargeFinder</h2>
+    <p>EV ChargeFinder helps EV users discover charging stations, compare charging options, check availability and manage charging bookings from one place.</p>
+    <div class="about-cards">
+      <div class="about-card">
+        <div class="about-icon">🔎</div>
+        <h3>Find</h3>
+        <p>Find suitable charging stations.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-icon">⚡</div>
+        <h3>Compare</h3>
+        <p>Compare charging types and speeds.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-icon">📅</div>
+        <h3>Book</h3>
+        <p>Reserve your charging slot.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <p class="footer-logo">⚡ EV ChargeFinder</p>
+    <p class="footer-tagline">Find. Compare. Charge.</p>
+    <p class="footer-links">
+      <a href="#home">Home</a> | <a href="#stations">Stations</a> | <a href="#bookings">Bookings</a> | <a href="#about">About</a>
+    </p>
+    <p class="footer-copy">© 2026 EV ChargeFinder</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
